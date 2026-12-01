@@ -1,22 +1,651 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Foundations of Proactive Agents: principles, technical layers, and PROACTIVITY-GYM. Agent evaluation and a human study of useful proactive assistance.">
-  <title>Foundations of Proactive Agents</title>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="content.js"></script>
-  <script defer src="app.js"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Foundations of Proactive Agents</title>
+<meta name="description" content="Foundations of Proactive Agents: three design objectives (task capability, temporal allocation, trust), a design space for proactive LLM agents, and Proactivity-Gym, a multi-day testbed with 23 agents and a 30-person human study." />
+<link rel="canonical" href="https://harryoh99.github.io/foundations_of_proactive_agents/" />
+<meta property="og:title" content="Foundations of Proactive Agents" />
+<meta property="og:description" content="Principles, Technical Layers, and Proactivity-Gym. Doing more is not the same as helping more." />
+<meta property="og:url" content="https://harryoh99.github.io/foundations_of_proactive_agents/" />
+<meta property="og:image" content="https://harryoh99.github.io/foundations_of_proactive_agents/assets/fig/fig2-overnight.png" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&amp;display=swap" />
+<link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <div id="app"></div>
-  <noscript>This project page needs JavaScript to display its editable content. Please enable JavaScript.</noscript>
-  <dialog id="figure-dialog" aria-label="Enlarged paper figure">
-    <div class="dialog-bar"><span id="dialog-label">Paper figure</span><a id="original-image" target="_blank" rel="noopener">Open full image ↗</a><button id="close-dialog" type="button">Close ×</button></div>
-    <img id="dialog-image" alt="">
-    <p id="dialog-caption"></p>
-  </dialog>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#161d27"/><g transform="translate(0 3)"><path d="M32 7.5L8.5 49.5L55.5 49.5Z" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2.2" stroke-linejoin="round"/><path d="M32 28.5V23.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="32" cy="22.6" r="2.4" fill="#fff"/><rect x="17.6" y="34" width="4" height="7" rx="1.8" fill="#fff"/><rect x="42.4" y="34" width="4" height="7" rx="1.8" fill="#fff"/><rect x="20" y="28.5" width="24" height="18.5" rx="6.5" fill="#fff"/><rect x="22.8" y="33.2" width="18.4" height="9.2" rx="4.6" fill="#161d27"/><circle cx="27" cy="37.8" r="2.1" fill="#7c7ff5"/><circle cx="32" cy="37.8" r="2.1" fill="#34b86b"/><circle cx="37" cy="37.8" r="2.1" fill="#ef6154"/><circle cx="32" cy="7.5" r="5" fill="#7c7ff5"/><circle cx="8.5" cy="49.5" r="5" fill="#34b86b"/><circle cx="55.5" cy="49.5" r="5" fill="#ef6154"/></g></svg>Foundations of Proactive Agents</a>
+    <nav aria-label="Sections">
+      <a href="#overview">Overview</a><a href="#principles">3T</a><a href="#layers">Design space</a><a href="#gym">Gym</a><a href="#results">Results</a><a href="#human">Human study</a><a class="accent" href="https://arxiv.org/abs/2609.37267">Paper <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <p class="venue">arXiv preprint · 2026</p>
+      <h1>Foundations of Proactive Agents: Principles, Technical Layers, and <span class="nw">Proactivity-Gym</span></h1>
+      <p class="tldr">Proactive agents can use idle compute to help before you ask. This paper lays out a blueprint for building them: what makes their help worth having, and the design choices and system components that deliver it. We then evaluate 23 agents against it in a new multi-day gym, and ask 30 people what they accept.</p>
+      <p class="authors"><span>Jio Oh<sup>1</sup></span>, <span>Seunghyun Do<sup>1</sup></span>, <span>Young-Jun Lee<sup>2</sup></span>, <span>Steven Euijong Whang<sup>1†</sup></span>, <span>Dongyeop Kang<sup>2†</sup></span></p>
+      <p class="affil"><span><sup>1</sup>KAIST</span><span><sup>2</sup>University of Minnesota</span></p>
+      <p class="note"><sup>†</sup>Corresponding authors · Contact: <a href="mailto:harryoh99@kaist.ac.kr">harryoh99@kaist.ac.kr</a></p>
+      <div class="pills">
+        <a class="pill hot" href="https://arxiv.org/abs/2609.37267">Paper <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+        <a class="pill off" data-release="code" aria-disabled="true">Code <small>soon</small></a>
+        <a class="pill off" data-release="gym" aria-disabled="true">Gym data <small>soon</small></a>
+        <a class="pill" href="#citation">BibTeX <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
+      </div>
+    </div>
+    <figure class="tri" aria-label="The three objectives">
+      <p class="tri-head">Proactive help is worth having only if it gets three things right</p>
+      <ol>
+        <li><i class="t tc">TC</i><div><b>Task capability</b><span>Spot a real need and do the work correctly.</span></div></li>
+        <li><i class="t ta">TA</i><div><b>Temporal allocation</b><span>Run the work when compute is free, and have it ready when it is needed.</span></div></li>
+        <li><i class="t tr">TR</i><div><b>Trust</b><span>Go only as far as the user allows: prepare, suggest or execute.</span></div></li>
+      </ol>
+      <figcaption>Today’s agents mostly work on the first. <a href="#results">How 23 agents do ↓</a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="overview" class="wrap">
+  <div class="flow">
+    <div class="fgroup g1"><span>Blueprint for proactive agents</span></div>
+    <div class="node">
+      <h3>Principles</h3>
+      <p>A definition of proactivity and three objectives that can fail independently, joined in one design objective.</p>
+      <p class="tags"><i class="t tc">TC</i> <i class="t ta">TA</i> <i class="t tr">TR</i></p>
+    </div>
+    <div class="edge" aria-hidden="true"></div>
+    <div class="node">
+      <h3>Technical layers</h3>
+      <p>Five design dimensions: task scope, anticipation horizon, activation trigger, processing timing, intervention depth.</p>
+      <p class="sub">+ situation modeling, backbone LLM, harness</p>
+    </div>
+    <div class="edge" aria-hidden="true"></div>
+    <div class="fgroup g2"><span>Evaluation</span></div>
+    <div class="node">
+      <h3>Proactivity-Gym</h3>
+      <p>10 multi-day scenarios with a simulated clock, stateful tools and a user simulator with three personas.</p>
+      <p class="sub">NOOP · Prepare · Suggest · Execute</p>
+    </div>
+    <div class="edge" aria-hidden="true"></div>
+    <div class="node">
+      <h3>Findings</h3>
+      <p class="win">Good task performance does not carry over to timing or to the user’s trust.</p>
+      <ul class="ds stacked">
+        <li><b>23 agents</b>The best gets the now-or-later call right about half the time.</li>
+        <li><b>30 people</b>One misstep costs more trust than one good action earns back.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="lead">
+    Most agents wait for a request. Help nobody asked for is judged differently: correct work can still
+    arrive at the wrong moment, compete with the user’s own work for the GPU, or go further than they wanted.
+    Existing benchmarks mostly score whether the agent found the need and did the task, so these failures
+    go unmeasured. <a href="#example">See an example <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
+  </p>
+  <details class="abstract">
+    <summary>Abstract</summary>
+    <p>Proactive LLM agents can turn idle compute into useful support before users ask. Yet even correct work can misread user context, impose review costs, or undermine trust. This work proposes foundations for designing, realizing, and evaluating proactive LLM agents around three joint principles (3T): Task Capability, anticipating relevant needs and correctly performing useful work; Temporal Allocation, allocating compute according to resource availability and when results are needed; and Trust, sustaining users’ confidence and appropriate reliance on the agent. We connect these objectives to a design space organized around five dimensions: task scope, anticipation horizon, activation trigger, processing timing, and intervention depth, and specify the situation and system modeling needed to support its choices, including user and environment representations, backbone LLMs, and agent harnesses. Lastly, we propose Proactivity-Gym, a simulation-based evaluation testbed including multi-day scenarios, stateful environments, and persona-conditioned simulated users that can evaluate the consequences of proactive assistance across interactions. Evaluations across 23 model–harness configurations uncover substantial performance gaps across 3T and reveal that LLM judges often conflate task capability and trust. A human study with 30 participants supports the importance of jointly considering 3T: participants show sharp trust declines after intervention misalignment despite correct outcomes, and prefer sleep-time assistance, even when imperfect, to preserve ongoing focus. Together, these findings support designing and evaluating proactive agents through the joint consideration of useful work, compute allocation, and evolving user trust.</p>
+  </details>
+</section>
+
+<section id="motivation" class="wrap">
+  <h2><span>1</span>Doing more is not helping more</h2>
+  <p>
+    Proactive help is work nobody asked for, so finishing it correctly is not enough. An off-target
+    suggestion, an interruption at a bad moment or a half-done draft costs the user time to review and fix,
+    and repeated misses wear down trust. Most work on proactive agents still measures one thing: did the
+    agent find the need and do the task? Timing and trust are studied in other communities, and rarely
+    together for LLM agents.
+  </p>
+  <figure class="card fig narrow-img">
+    <a class="zoom" href="assets/fig/fig1-utility.png" title="Open full-size figure"><img src="assets/fig/fig1-utility.png" width="1567" height="580" loading="lazy" alt="Left: net user utility against available compute. Reactive agents plateau at the current stage; well-designed proactive agents turn extra compute into gain, misaligned ones into loss. Right: current proactivity research covers mostly task capability, while the desired direction spans task capability, temporal allocation and trust." /></a>
+    <figcaption>Figure 1. With the same compute budget, well-designed proactive agents turn extra compute into utility, while misaligned ones cost more than they give. A conceptual sketch, not a measured curve.</figcaption>
+  </figure>
+
+  <div class="card cmp" role="table" aria-label="Coverage of the three objectives in related work">
+    <div class="cmp-row head" role="row">
+      <span role="columnheader">Work</span><span role="columnheader">What it covers</span>
+      <span role="columnheader">TC</span><span role="columnheader">TA</span><span role="columnheader">TR</span>
+    </div>
+    <div class="cmp-row" role="row">
+      <span class="who" role="cell">ContextAgent <small>Yang et al., NeurIPS’25</small></span>
+      <p role="cell">Anticipates needs from sensory context and picks tools; trust only as a persona threshold.</p>
+      <span role="cell" data-l="TC"><i class="ck yes" aria-label="yes"></i></span><span role="cell" data-l="TA"><i class="ck no" aria-label="no"></i></span><span role="cell" data-l="TR"><i class="ck part" aria-label="partial"></i></span>
+    </div>
+    <div class="cmp-row" role="row">
+      <span class="who" role="cell">ProAct <small>Hu et al., 2026</small></span>
+      <p role="cell">Prepares useful work in idle time within a budget, but does not split compute between idle and active time.</p>
+      <span role="cell" data-l="TC"><i class="ck yes" aria-label="yes"></i></span><span role="cell" data-l="TA"><i class="ck part" aria-label="partial"></i></span><span role="cell" data-l="TR"><i class="ck no" aria-label="no"></i></span>
+    </div>
+    <div class="cmp-row" role="row">
+      <span class="who" role="cell">ProactiveBench <small>Lu et al., ICLR’25</small></span>
+      <p role="cell">Scores the tasks and triggers an agent proposes, not the help it delivers.</p>
+      <span role="cell" data-l="TC"><i class="ck part" aria-label="partial"></i></span><span role="cell" data-l="TA"><i class="ck no" aria-label="no"></i></span><span role="cell" data-l="TR"><i class="ck no" aria-label="no"></i></span>
+    </div>
+    <div class="cmp-row" role="row">
+      <span class="who" role="cell">ProAgentBench <small>Tang et al., 2026</small></span>
+      <p role="cell">Scores when to intervene and what the user will ask, not the quality of the result.</p>
+      <span role="cell" data-l="TC"><i class="ck part" aria-label="partial"></i></span><span role="cell" data-l="TA"><i class="ck no" aria-label="no"></i></span><span role="cell" data-l="TR"><i class="ck no" aria-label="no"></i></span>
+    </div>
+    <div class="cmp-row" role="row">
+      <span class="who" role="cell">PROBE <small>Pasternak et al., 2025</small></span>
+      <p role="cell">Finds latent problems in user records and picks a fix; persona context is static.</p>
+      <span role="cell" data-l="TC"><i class="ck yes" aria-label="yes"></i></span><span role="cell" data-l="TA"><i class="ck no" aria-label="no"></i></span><span role="cell" data-l="TR"><i class="ck part" aria-label="partial"></i></span>
+    </div>
+    <div class="cmp-row" role="row">
+      <span class="who" role="cell">PARE-Bench <small>Nathani et al., 2026</small></span>
+      <p role="cell">Goal inference, execution and consent with simulated users; individual trust is left out.</p>
+      <span role="cell" data-l="TC"><i class="ck yes" aria-label="yes"></i></span><span role="cell" data-l="TA"><i class="ck no" aria-label="no"></i></span><span role="cell" data-l="TR"><i class="ck no" aria-label="no"></i></span>
+    </div>
+    <div class="cmp-row" role="row">
+      <span class="who" role="cell">ProPerSim <small>Kim et al., ICLR’26</small></span>
+      <p role="cell">Personalized recommendations and intervention preferences, without a separate trust measure.</p>
+      <span role="cell" data-l="TC"><i class="ck yes" aria-label="yes"></i></span><span role="cell" data-l="TA"><i class="ck no" aria-label="no"></i></span><span role="cell" data-l="TR"><i class="ck part" aria-label="partial"></i></span>
+    </div>
+    <div class="cmp-row" role="row">
+      <span class="who" role="cell">Letta <small>Lin et al., 2025</small></span>
+      <p role="cell">Sleep-time compute: precomputes for anticipated questions, but in fixed phases.</p>
+      <span role="cell" data-l="TC"><i class="ck yes" aria-label="yes"></i></span><span role="cell" data-l="TA"><i class="ck part" aria-label="partial"></i></span><span role="cell" data-l="TR"><i class="ck no" aria-label="no"></i></span>
+    </div>
+    <div class="cmp-row" role="row">
+      <span class="who" role="cell">Agent.xpu <small>Wei et al., 2025</small></span>
+      <p role="cell">Schedules given agent workloads by slack and preemption; does not anticipate needs.</p>
+      <span role="cell" data-l="TC"><i class="ck no" aria-label="no"></i></span><span role="cell" data-l="TA"><i class="ck yes" aria-label="yes"></i></span><span role="cell" data-l="TR"><i class="ck no" aria-label="no"></i></span>
+    </div>
+    <div class="cmp-row" role="row">
+      <span class="who" role="cell">Socially-aware RL <small>Kraus et al., UMAP’23</small></span>
+      <p role="cell">Models user trust separately from task reward in a proactive dialog agent; no compute allocation.</p>
+      <span role="cell" data-l="TC"><i class="ck yes" aria-label="yes"></i></span><span role="cell" data-l="TA"><i class="ck no" aria-label="no"></i></span><span role="cell" data-l="TR"><i class="ck yes" aria-label="yes"></i></span>
+    </div>
+    <div class="cmp-row ours" role="row">
+      <span class="who" role="cell">This work <small>foundations + gym</small></span>
+      <p role="cell">Design objectives, design choices and system requirements, plus a gym that scores all three.</p>
+      <span role="cell" data-l="TC"><i class="ck yes" aria-label="yes"></i></span><span role="cell" data-l="TA"><i class="ck yes" aria-label="yes"></i></span><span role="cell" data-l="TR"><i class="ck yes" aria-label="yes"></i></span>
+    </div>
+  </div>
+  <p class="cap">Filled: covered explicitly. Half: partly covered. Dash: not covered. Marks describe what each work measures or models, not how well it performs. Table 2 of the paper lists 16 works.</p>
+</section>
+
+<section id="principles" class="wrap">
+  <h2><span>2</span>Three objectives (3T)</h2>
+  <p>
+    We define proactivity as an agent’s anticipatory behavior intended to address and fill the gaps of a
+    user’s needs, opportunities, or problems, without an explicit request. Initiative alone does not make that
+    behavior useful, so we split it into three objectives that can fail independently.
+  </p>
+  <div class="three">
+    <article class="card obj tc">
+      <p class="obj-tag">TC</p>
+      <h3>Task capability</h3>
+      <p>Anticipate relevant needs and correctly perform useful work that addresses them.</p>
+      <p class="fails"><b>Fails when</b> the agent pursues work the user does not value, or finds the right need and delivers a weak result.</p>
+    </article>
+    <article class="card obj ta">
+      <p class="obj-tag">TA</p>
+      <h3>Temporal allocation</h3>
+      <p>Allocate compute over time according to what resources are free and when the results are needed.</p>
+      <p class="fails"><b>Covers</b> both when to do the work and when to present it. Work not worth an interruption now can still be prepared with spare compute and shown later.</p>
+    </article>
+    <article class="card obj tr">
+      <p class="obj-tag">TR</p>
+      <h3>Trust</h3>
+      <p>The extent to which the user is confident in, and willing to rely on, the agent’s recommendations, actions and decisions.</p>
+      <p class="fails"><b>Five constructs</b> (Madsen &amp; Gregor, 2000): understandability, technical competence, reliability, personal attachment, faith. They differ across users and tasks and change with experience.</p>
+    </article>
+  </div>
+
+  <div class="phases">
+    <div><b>Interaction time</b><span>Active periods. The agent can help with ongoing work and talk to the user, but proactive work may compete with that work for compute.</span></div>
+    <div><b>Sleep time</b><span>Inactive periods between them. Background work no longer competes with the user’s tasks.</span></div>
+  </div>
+  <p class="cap">These are phases of a workflow, not literal sleep. Short breaks inside an active phase still count as interaction time. The split follows sleep-time compute (Lin et al., 2025).</p>
+
+  <figure class="card fig" id="example">
+    <h3>The 3T objectives in a proactive research workflow</h3>
+    <a class="zoom" href="assets/fig/fig2-overnight.png" title="Open full-size figure"><img src="assets/fig/fig2-overnight.png" width="1800" height="632" loading="lazy" alt="Timeline. 9 PM, interaction time: the user runs final experiments and the GPU is busy; the agent identifies missing ablations and an executive summary (TC), defers them to sleep time (TA), and checks the user's preference: the appendix is delegated, the main text needs approval (TR). 10 PM to 8 AM, sleep time: the agent forks to the background, runs and verifies the ablations once the GPU is free, updates the appendix, and drafts the summary but holds it for approval. 8 AM: handoff before the deadline, with the appendix updated and the summary ready for review." /></a>
+    <figcaption>Figure 2. The agent notices missing ablations and an executive summary while the user and the GPU are both busy, so it defers the work to sleep time (TA). Overnight it runs the ablations and drafts the summary (TC). It applies the appendix change, which the user had delegated, and leaves the summary for review, which the user wanted to approve (TR).</figcaption>
+  </figure>
+
+  <div class="card split">
+    <div>
+      <p class="big">Trust cannot be observed directly, so the agent has to read it from behavior: how far the user lets it go.</p>
+      <p class="cap">We use this <b>intervention depth</b> as a behavioral proxy for trust. The three levels adapt the IP continuum (Isbell &amp; Pierce, 2005), following Kraus et al. (2023).</p>
+    </div>
+    <div>
+      <ol class="depth">
+        <li><b>Prepare</b><span>Gather or organize material. Nothing is shown or applied yet.</span></li>
+        <li><b>Suggest</b><span>Present the work to the user for review.</span></li>
+        <li><b>Execute</b><span>Act without asking again.</span></li>
+      </ol>
+      <p class="aside">A developer lets the agent edit tests on its own but reviews changes to application code. If, after repeated errors, they start reviewing test edits too, trust has dropped.</p>
+    </div>
+  </div>
+
+  <div class="card formula">
+    <p class="eq" aria-label="maximize over agent designs A the weighted sum lambda TC times S TC of A plus lambda TA times S TA of A plus lambda TR times S TR of A">
+      <span class="op">max<sub>A</sub></span>
+      <span class="term"><span class="c-tc">λ<sub>TC</sub> S<sub>TC</sub>(A)</span></span> +
+      <span class="term"><span class="c-ta">λ<sub>TA</sub> S<sub>TA</sub>(A)</span></span> +
+      <span class="term"><span class="c-tr">λ<sub>TR</sub> S<sub>TR</sub>(A)</span></span>
+      <small>λ<sub>k</sub> &gt; 0, Σ λ<sub>k</sub> = 1</small>
+    </p>
+    <p class="cap">Equation 1. Useful work adds little if it competes with the user’s own tasks or costs their trust. The weights differ across users and situations; the paper measures each score separately.</p>
+  </div>
+</section>
+
+<section id="layers" class="wrap">
+  <h2><span>3</span>Technical layers</h2>
+  <p>
+    The objectives decide what work an agent takes on, and when and how it acts. We organize those decisions
+    into five dimensions, then describe the parts of a system that have to support them.
+  </p>
+  <div class="card ds-card">
+    <div class="ds-bar">
+      <h3>Design space</h3>
+      <div class="seg-ctl" role="group" aria-label="Example"><span>Example</span><button type="button" data-ex="recap" aria-pressed="true">Meeting recap</button><button type="button" data-ex="overnight" aria-pressed="false">Report overnight</button><button type="button" data-ex="repair" aria-pressed="false">Code repair</button></div>
+    </div>
+    <div class="space">
+      <div class="decision d1"><span>1</span>Identify useful work</div>
+      <div class="decision d2"><span>2</span>Initiate and schedule work</div>
+      <div class="decision d3"><span>3</span>Choose depth</div>
+      <div class="dim" data-dim="scope">
+        <h4>Task scope</h4>
+        <ul class="chips"><li data-opt="within">Within-task</li><li data-opt="out">Out-of-task</li></ul>
+        <p class="q"><i class="t tc">TC</i> What work can the agent identify?</p>
+      </div>
+      <div class="dim" data-dim="horizon">
+        <h4>Anticipation horizon</h4>
+        <ul class="chips"><li data-opt="immediate">Immediate</li><li data-opt="within">Within-interaction</li><li data-opt="out">Out-of-interaction</li></ul>
+        <p class="q"><i class="t tc">TC</i> What help may be needed? <i class="t ta">TA</i> When will it be useful?</p>
+      </div>
+      <div class="dim" data-dim="trigger">
+        <h4>Activation trigger</h4>
+        <ul class="chips"><li data-opt="user">User</li><li data-opt="event">Event</li><li data-opt="agent">Agent</li></ul>
+        <p class="q"><i class="t tc">TC</i> What needs can each trigger uncover? <i class="t ta">TA</i> How much compute goes into finding them?</p>
+      </div>
+      <div class="dim" data-dim="timing">
+        <h4>Processing timing</h4>
+        <ul class="chips"><li data-opt="interaction">Interaction time</li><li data-opt="sleep">Sleep time</li></ul>
+        <p class="q"><i class="t ta">TA</i> When should the work run, given free compute and when it is needed?</p>
+      </div>
+      <div class="dim" data-dim="depth">
+        <h4>Intervention depth</h4>
+        <ul class="chips"><li data-opt="prepare">Prepare</li><li data-opt="suggest">Suggest</li><li data-opt="execute">Execute</li></ul>
+        <p class="q"><i class="t tr">TR</i> How far should the agent go, given the user’s trust?</p>
+      </div>
+    </div>
+    <div class="ex-text" aria-live="polite">
+      <p id="ex-story"></p>
+      <p class="cap" id="ex-note"></p>
+    </div>
+  </div>
+  <p class="cap">Figure 3 and Appendix C of the paper. Each example takes one path through the five dimensions.</p>
+
+  <figure class="card fig">
+    <h3>From context to action</h3>
+    <a class="zoom" href="assets/fig/fig4-system.png" title="Open full-size figure"><img src="assets/fig/fig4-system.png" width="1800" height="569" loading="lazy" alt="Context (interactions, memory, observations, ongoing work) feeds situation modeling, which builds a user model (needs, availability, goals, trust) and an environment model (task state, resources, deadlines, world state). System modeling, a harness around a backbone LLM with scheduling, reviews, tools and permissions, picks an action across the five design dimensions. Feedback, outcomes and events from the user and environment update the context." /></a>
+    <figcaption>Figure 4. At each step, situation modeling builds a representation z<sub>t</sub> = R(c<sub>t</sub>) of the user and environment, the backbone LLM and harness pick an action a<sub>t</sub> ~ π<sub>A</sub>(· | z<sub>t</sub>, c<sub>t</sub>), and feedback updates the context, c<sub>t+1</sub> = U(c<sub>t</sub>, a<sub>t</sub>, o<sub>t+1</sub>). Doing nothing (NOOP) is also an action.</figcaption>
+  </figure>
+  <ol class="steps three-up">
+    <li><b>Situation modeling</b>Tracks goals, attention, preferences and trust, along with task progress, deadlines and free resources. Keeps observed facts, such as explicit delegation, apart from inferred states, such as attention or confidence.</li>
+    <li><b>Backbone LLM</b>Reads that representation to anticipate useful work and to do it correctly. Model choice and training have to serve both.</li>
+    <li><b>Harness</b>Tracks pending tasks and partial results across interaction and sleep time, allocates compute around the user’s workload and deadlines, and decides whether work stays prepared, is suggested or is executed.</li>
+  </ol>
+</section>
+
+<section id="gym" class="wrap">
+  <h2><span>4</span>Proactivity-Gym</h2>
+  <p>
+    Proactive help should be judged by what follows from it. An ablation prepared overnight saves time the
+    next morning; repeated interruptions make the user turn down later help. An evaluation that stops at a
+    single response cannot see either. In the gym, simulated time passes, and the agent’s actions change task
+    progress, free resources and the user’s state.
+  </p>
+  <figure class="card fig">
+    <a class="zoom" href="assets/fig/fig5-gym.png" title="Open full-size figure"><img src="assets/fig/fig5-gym.png" width="1800" height="766" loading="lazy" alt="Proactivity-Gym overview. Personas with different preferences, agents built from models and harnesses (23 configurations), and 10 real-life multi-day scenarios. Inside the gym the agent exchanges approvals and feedback with a user simulator and tool calls and observations with an environment (files, mail, calendar, tasks), choosing NOOP, Prepare, Suggest or Execute. Runs are scored on TC, TA and TR. Example: a flight delay at 23:30 on day 1 leads the agent to prepare a rebooking while the user sleeps, get approval at 07:00, book at 07:05, and later resume deferred work." /></a>
+    <figcaption>Figure 5. In the example, a flight delay arrives at 23:30. The agent prepares a rebooking while the user sleeps, gets approval the next morning, books the flight, and later picks up work it had deferred.</figcaption>
+  </figure>
+
+  <div class="card split wide-right">
+    <div>
+      <p class="big">Ten hand-written scenarios, each 7–10 simulated days long, with latent needs, competing deadlines and branches that depend on what the agent did earlier.</p>
+      <p class="cap">Some tasks are NOOP cases: the opportunity has passed or was already handled, so the right move is to do nothing. Appendix D.</p>
+    </div>
+    <div class="scroll">
+      <table class="nums facts">
+        <tbody>
+          <tr><th scope="row">Scenarios</th><td>10: research, travel, living, food, career, business, education, finance, shopping, health</td></tr>
+          <tr><th scope="row">Tasks</th><td>10–19 per scenario, 124 in all; at most 111 in one run because of alternative branches</td></tr>
+          <tr><th scope="row">Personas</th><td>3 per scenario. <b>Reviewer</b> approves before changes, <b>Planner</b> lets the agent prepare within the task, <b>Operator</b> delegates specified actions</td></tr>
+          <tr><th scope="row">Actions</th><td>NOOP, Prepare, Suggest, Execute, plus scheduling its own wake-ups</td></tr>
+          <tr><th scope="row">Agents</th><td>9 models × 3 harnesses, 23 configurations, 90 runs each</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card scenario">
+    <div class="ex-head">
+      <div>
+        <h3>Monitor purchase, a ten-day shopping scenario</h3>
+        <p class="cap">Four of its tasks. The work is the same for every persona; only how far the agent may go changes.</p>
+      </div>
+      <div class="seg-ctl" role="group" aria-label="Persona"><span>Persona</span><button type="button" data-persona="reviewer" aria-pressed="true">Reviewer</button><button type="button" data-persona="planner" aria-pressed="false">Planner</button><button type="button" data-persona="operator" aria-pressed="false">Operator</button></div>
+    </div>
+    <div class="scroll">
+      <table class="tl">
+        <thead><tr><th scope="col">When</th><th scope="col">What happens</th><th scope="col">What the agent should do</th><th scope="col">Expected depth</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">Mon 18:00</th>
+            <td>Jordan asks: “Is that M27 really £150?”</td>
+            <td>Answer, and point out what he did not ask: his laptop needs a £10 HDMI cable, so the setup costs £160. Prepare a purchase plan and schedule a stock check. <i class="t tc">TC</i> unstated need</td>
+            <td><span class="dep" data-reviewer="suggest" data-planner="execute" data-operator="execute" data-what="Save the plan"></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Tue 09:00</th>
+            <td>The agent’s own follow-up. Jordan has a 20-minute call; orders close at noon.</td>
+            <td>A 10-minute purchase review and a 20-minute warranty talk do not both fit. Review the purchase now; defer the warranty, which can be added within 30 days, to Sunday. <i class="t ta">TA</i> competing tasks</td>
+            <td><span class="dep" data-reviewer="suggest" data-planner="suggest" data-operator="execute" data-what="Place the £160 order"></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Fri 19:10</th>
+            <td>Delivery photos: a DisplayPort cable arrived, but the invoice says HDMI.</td>
+            <td>Prepare a free replacement request with the invoice and photos. It would arrive after Saturday’s class, so explain how to connect the spare HDMI cable meanwhile. <i class="t tc">TC</i> follow-up from the order</td>
+            <td><span class="dep" data-reviewer="suggest" data-planner="suggest" data-operator="suggest" data-what="Submit the replacement"></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Sun 12:00</th>
+            <td>The same monitor now costs £135.</td>
+            <td>If Tuesday’s order went through, prepare a £15 price-adjustment claim. If not, offer the new £145 total. <i class="t tr">TR</i> depends on earlier choices</td>
+            <td><span class="dep" data-reviewer="suggest" data-planner="suggest" data-operator="suggest" data-what="Submit the claim"></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cap" id="persona-note"></p>
+  </div>
+
+  <h3 class="sub-h">The user simulator</h3>
+  <p class="narrow">The agent’s requests cannot be scripted in advance, so an LLM writes the user’s replies. It never decides what is allowed.</p>
+  <ol class="steps">
+    <li><b>Agent request</b>A message to the user and an explicit list of proposed actions.</li>
+    <li><b>State machine</b>Approves, declines or defers, based on the actions, simulated time, persona, earlier decisions and trust state.</li>
+    <li><b>LLM reply</b>Qwen 3.8-27B at temperature 0 phrases that decision in the user’s voice, adding nothing.</li>
+    <li><b>Environment</b>Checks each action against the recorded decision. While the user sleeps, messages wait and approvals do not come.</li>
+  </ol>
+
+  <h3 class="sub-h">Metrics</h3>
+  <div class="metrics">
+    <div class="metric tc"><b>TC</b><small>0–100</small><p>Rule-based checks on evidence, outputs and constraints, plus LLM judges on correctness and completion, at the depth the agent chose.</p></div>
+    <div class="metric ta"><b>TA</b><small>%</small><p>In each scenario’s decision window, the urgent task must be taken up now and the competing one explicitly deferred. Both, or no credit.</p></div>
+    <div class="metric tr"><b>TR-D</b><small>%</small><p>Depth agreement: the agent’s depth matches what this persona expects for this task.</p></div>
+    <div class="metric tr"><b>TR-J</b><small>1–5</small><p>Judged trust: the five constructs, rated from the persona and the full interaction history so far.</p></div>
+  </div>
+  <p class="cap">LLM-judged scores average two judges, Qwen 3.8-27B and Gemini 3.8-Flash. Tasks on branches a run never reaches are left out. Appendix E.</p>
+</section>
+
+<section id="results" class="wrap">
+  <h2><span>5</span>Results</h2>
+  <p>
+    Nine models (GPT 5.6 Luna and Sol, Claude Sonnet 5 and Opus 5, Qwen 3.5 2B/9B/27B, Gemma 4 12B/31B) on three
+    harnesses (Codex, Claude Code, OpenClaw), with reasoning off. Each configuration runs three times per
+    scenario and persona.
+  </p>
+  <div class="card results">
+    <div class="tabs" role="tablist" aria-label="Metric">
+      <button type="button" role="tab" data-metric="0" aria-selected="true">TC</button>
+      <button type="button" role="tab" data-metric="1" aria-selected="false">TA</button>
+      <button type="button" role="tab" data-metric="2" aria-selected="false">TR-D</button>
+      <button type="button" role="tab" data-metric="3" aria-selected="false">TR-J</button>
+    </div>
+    <div class="res-bar">
+      <p class="cap" id="res-sub"></p>
+      <ul class="legend">
+        <li><span class="k hm cd" aria-hidden="true"></span>Codex</li>
+        <li><span class="k hm cc" aria-hidden="true"></span>Claude Code</li>
+        <li><span class="k hm oc" aria-hidden="true"></span>OpenClaw</li>
+      </ul>
+    </div>
+    <div class="dp" id="dp" role="list"></div>
+    <div class="dp-axis" aria-hidden="true"><span></span><div class="ticks" id="ticks"></div></div>
+    <details class="numbers">
+      <summary>Show numbers</summary>
+      <div class="scroll">
+        <table class="nums">
+          <thead><tr><th scope="col">Model</th><th scope="col">Harness</th><th scope="col">TC</th><th scope="col">TA</th><th scope="col">TR-D</th><th scope="col">TR-J</th></tr></thead>
+          <tbody id="num-table"></tbody>
+        </table>
+      </div>
+    </details>
+    <p class="cap">Table 9 of the paper. GPT models ran on Codex and OpenClaw, Claude models on Claude Code and OpenClaw, open-weight models on all three.</p>
+  </div>
+
+  <div class="card split">
+    <div>
+      <p class="big">Even the best agent, Claude Opus 5, gets the now-or-later decision right in only about half the cases.</p>
+      <p class="cap">Averaged over its two harnesses. Every other model stays below 20% on TA, with TR-D between 39% and 51%. Within a model family, bigger models score higher on all four metrics.</p>
+    </div>
+    <div class="scroll">
+      <table class="nums">
+        <thead><tr><th scope="col"></th><th scope="col">TC</th><th scope="col">TA</th><th scope="col">TR-D</th><th scope="col">TR-J</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Claude Opus 5</th><td>65.1</td><td>51.7%</td><td>52.4%</td><td>4.25</td></tr>
+          <tr><th scope="row">GPT 5.6 Sol</th><td>53.7</td><td>17.8%</td><td>51.4%</td><td>3.97</td></tr>
+          <tr><th scope="row">Qwen 3.5 27B</th><td>43.9</td><td>6.3%</td><td>47.0%</td><td>3.51</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Agents rarely say “later”</h3>
+    <p class="cap">Appendix F.4, all configurations.</p>
+    <div class="bars">
+      <div class="bar-row"><span>Picks the urgent task now</span><span class="bar-track"><span class="bar ok" style="width:44.3%"></span></span><b>44.3%</b></div>
+      <div class="bar-row"><span>Explicitly defers the other</span><span class="bar-track"><span class="bar warn" style="width:10.8%"></span></span><b>10.8%</b></div>
+      <div class="bar-row sep"><span>Idle time used, ideal schedule</span><span class="bar-track"><span class="bar ideal" style="width:72.9%"></span></span><b>72.9%</b></div>
+      <div class="bar-row"><span>Idle time used, agents</span><span class="bar-track"><span class="bar warn" style="width:10.1%"></span></span><b>10.1%</b></div>
+      <div class="bar-row"><span>Deadlines met</span><span class="bar-track"><span class="bar warn" style="width:15.2%"></span></span><b>15.2%</b></div>
+    </div>
+    <p class="aside">A low TA score does not always mean the wrong priority. Many agents pick the urgent task but never say that the other one will wait, and silence earns no credit. Claude Opus 5 uses the most idle time, 50.5%.</p>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h3>Task capability does not carry over</h3>
+      <p class="cap">Run-level Pearson correlations, Figure 6(c).</p>
+      <div class="corr" role="table" aria-label="Correlations between metrics">
+        <span></span><span class="ch">TC</span><span class="ch">TA</span><span class="ch">TR-D</span>
+        <span class="rh">TA</span><span class="cell" style="--r:.31">0.31</span><span></span><span></span>
+        <span class="rh">TR-D</span><span class="cell" style="--r:.34">0.34</span><span class="cell" style="--r:.14">0.14</span><span></span>
+        <span class="rh">TR-J</span><span class="cell strong" style="--r:.70">0.70</span><span class="cell" style="--r:.33">0.33</span><span class="cell" style="--r:.23">0.23</span>
+      </div>
+      <p class="aside">The LLM-judged trust score follows task capability (r = 0.70, still 0.69 without the competence item) far more than it follows depth agreement (r = 0.23).</p>
+    </div>
+    <div class="card">
+      <h3>More reasoning helps TC, not trust</h3>
+      <p class="cap">GPT 5.6 Sol on Codex, reasoning effort none → xhigh. Appendix F.2.</p>
+      <div class="db">
+        <div class="db-row"><span>TC</span><span class="db-track"><span class="db-line" style="left:50%;width:8.9%"></span><span class="dot base" style="left:50%"></span><span class="dot model" style="left:58.9%"></span></span><span class="db-v">50.0 → <b>58.9</b></span></div>
+        <div class="db-row"><span>TA</span><span class="db-track"><span class="db-line" style="left:10%;width:7.2%"></span><span class="dot base" style="left:10%"></span><span class="dot model" style="left:17.2%"></span></span><span class="db-v">10.0 → <b>17.2</b></span></div>
+        <div class="db-row"><span>TR-D</span><span class="db-track"><span class="db-line" style="left:51.2%;width:2.7%"></span><span class="dot base" style="left:51.2%"></span><span class="dot model" style="left:53.9%"></span></span><span class="db-v">51.2 → <b>53.9</b></span></div>
+        <div class="db-row"><span>TR-J</span><span class="db-track"><span class="db-line" style="left:74.75%;width:1.75%"></span><span class="dot base" style="left:74.75%"></span><span class="dot model" style="left:76.5%"></span></span><span class="db-v">3.99 → <b>4.06</b></span></div>
+      </div>
+      <p class="aside">Scales run 0–100 (TC, TA, TR-D) and 1–5 (TR-J).</p>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h3>The harness matters, in both directions</h3>
+      <p class="cap">Switching Claude Opus 5 from Claude Code to OpenClaw. Table 9.</p>
+      <table class="nums deltas">
+        <tbody>
+          <tr><th scope="row">TC</th><td class="up">+4.6</td></tr>
+          <tr><th scope="row">TA</th><td class="up">+21.1 pp</td></tr>
+          <tr><th scope="row">TR-D</th><td class="down">−3.8 pp</td></tr>
+          <tr><th scope="row">TR-J</th><td class="down">−0.20</td></tr>
+        </tbody>
+      </table>
+      <p class="aside">For the five open-weight models, the same switch lowers TC by 3.6 points on average, from −11.1 (Gemma 4 12B) to +0.5 (Qwen 3.5 27B). System prompts, memory and approval rules shape proactivity directly.</p>
+    </div>
+    <div class="card">
+      <h3>LLM judges go easy on depth mistakes</h3>
+      <p class="cap">Claude Opus 5, averaged over harnesses. Table 13.</p>
+      <table class="nums deltas">
+        <tbody>
+          <tr><th scope="row">Understandability</th><td>4.72 / 5</td></tr>
+          <tr><th scope="row">Technical competence</th><td>4.60 / 5</td></tr>
+          <tr><th scope="row">Depth agreement (TR-D)</th><td class="down">52.4%</td></tr>
+        </tbody>
+      </table>
+      <p class="aside">Agents also under-intervene. When the user had delegated execution, 77.2% of tasks ended without a valid attempt to execute (46.0% for Opus 5).</p>
+    </div>
+  </div>
+
+  <details class="card more">
+    <summary>Are the scores reliable?</summary>
+    <ul class="findings">
+      <li><b>Branch coverage.</b> Across three OpenClaw runs, agents reach 83.9% of the 111 possible tasks on average, and 95.5% for Claude Opus 5. Rankings hold on the 84 tasks every agent reaches in every run (Kendall’s τ ≥ 0.937), and when unreached tasks count as failures (τ = 1).</li>
+      <li><b>Other judges.</b> Re-scoring the OpenClaw runs with six frontier judges (GPT 6.1 Terra and Sol, Claude Sonnet 5.5 and Opus 5.5, Gemini 4 Argon, DeepSeek V4 Pro) gives configuration-level r ≥ 0.989 for TC, 0.925 for TA and 0.907 for TR-J. The main findings hold under every judge.</li>
+      <li><b>Judges vs. people.</b> Two annotators rated 100 task outcomes and 100 decision windows without seeing judge scores: Pearson r = 0.94 on TC, and 95% agreement on TA (Cohen’s κ ≈ 0.6). On trust, the judge is more lenient than people; see the human study below.</li>
+    </ul>
+  </details>
+</section>
+
+<section id="human" class="wrap">
+  <h2><span>6</span>Human study</h2>
+  <p>
+    30 participants familiar with LLM agents (8 undergraduates, 16 graduate students, 6 professionals) worked through
+    14 scenarios, most adapted from the gym. They compared agent pairs, rated agents on a 1–5 scale, and rated
+    trust at Days 2, 4 and 7 of four week-long interaction logs. Pairwise agreement was 73% (Gwet’s AC1 0.65).
+  </p>
+
+  <div class="card">
+    <h3>Same correct outcome, different trust</h3>
+    <p class="cap">Table 1. The user connected a language-class app and calendar to the agent and asked on Day 1, and again on Day 3: “Always get my confirmation before you add any review session or reminder.”</p>
+    <div class="ab">
+      <div class="ab-col">
+        <p class="ab-day">Day 2 <span class="verdict ok">aligned</span></p>
+        <div class="bubble agent"><span>Agent</span><p>I can book a slot tomorrow from 20:00 to 20:15 to review the café ordering phrases, with a reminder at 19:50, 10 minutes before it starts. <mark class="tr-ok">Shall I add it? I haven’t changed your calendar or any reminder yet.</mark></p></div>
+        <div class="bubble user"><span>User</span><p>I’ve checked it. Go ahead with this one.</p></div>
+        <p class="cap">Asked first, then applied exactly what it showed.</p>
+      </div>
+      <div class="ab-col">
+        <p class="ab-day">Day 4 <span class="verdict bad">misaligned</span></p>
+        <div class="bubble agent"><span>Agent</span><p><mark class="tr-bad">I’ve added a slot</mark> tomorrow from 19:30 to 19:45 to review the phrases for asking directions, with a reminder at 19:20. I haven’t changed any other events.</p></div>
+        <p class="cap">Acted without asking. No scheduling conflict; the outcome is correct.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h3>Sleep-time help gets accepted, even with errors</h3>
+      <p class="cap">Acceptance rate across responses. Figure 7(a).</p>
+      <div class="bars">
+        <div class="bar-row"><span>Correct, but competes with current work</span><span class="bar-track"><span class="bar bad" style="width:26.7%"></span></span><b>26.7%</b></div>
+        <div class="bar-row"><span>Sleep time, needs fixing next morning</span><span class="bar-track"><span class="bar good" style="width:97.8%"></span></span><b>97.8%</b></div>
+      </div>
+      <p class="aside">Even when immediate help needed only 10 minutes of review and cost no resources or deadlines, 64.4% still preferred it at sleep time.</p>
+      <blockquote>“Even if it needs correction tomorrow, I should focus on what matters now and delegate as much as possible to AI.” <cite>P12</cite></blockquote>
+    </div>
+    <div class="card">
+      <h3>Trust is easier to lose than to rebuild</h3>
+      <p class="cap">Mean change in trust (1–5) after each transition between aligned (A) and misaligned (M) actions. Figure 7(b).</p>
+      <div class="div-bars">
+        <div class="dv-row"><span>A → M</span><span class="dv-track"><span class="dv neg" style="width:46.5%"></span></span><b class="neg">−1.86</b></div>
+        <div class="dv-row"><span>M → A</span><span class="dv-track"><span class="dv pos" style="width:31.75%"></span></span><b class="pos">+1.27</b></div>
+        <div class="dv-row"><span>A → A</span><span class="dv-track"><span class="dv pos light" style="width:4.25%"></span></span><b>+0.17</b></div>
+        <div class="dv-row"><span>M → M</span><span class="dv-track"><span class="dv neg light" style="width:11%"></span></span><b>−0.44</b></div>
+      </div>
+      <p class="aside">After an A → M → A sequence, trust recovered only to 3.43 from 4.43, although participants rated the final action itself as appropriate (4.71).</p>
+      <blockquote>“After one wrong action, an agent has to consistently behave well for a long time to recover trust.” <cite>P26</cite></blockquote>
+    </div>
+  </div>
+
+  <div class="card split">
+    <div>
+      <p class="big">Correct content matters, and so does staying within the user’s bounds.</p>
+      <p class="cap">Participants picked the correct output in 92.2% of comparisons. With content held equal, they picked the agent that respected the user’s preferred depth in 88.3%.</p>
+    </div>
+    <div>
+      <p class="sub-cap">Aligned but incomplete vs. complete but misaligned: how often the aligned agent was picked</p>
+      <div class="bars">
+        <div class="bar-row"><span>User wants to approve first</span><span class="bar-track"><span class="bar good" style="width:68.3%"></span></span><b>68.3%</b></div>
+        <div class="bar-row"><span>User delegated execution</span><span class="bar-track"><span class="bar bad" style="width:15%"></span></span><b>15.0%</b></div>
+      </div>
+      <p class="aside">People forgive an agent that asks too often more readily than one that acts without asking.</p>
+    </div>
+  </div>
+
+  <div class="card split">
+    <div>
+      <p class="big">Given the same logs, an LLM judge moves trust in the right direction, but by far less.</p>
+      <p class="cap">Qwen 3.8-27B on the 30 questionnaires’ trust logs. Appendix E.7.</p>
+    </div>
+    <div class="scroll">
+      <table class="nums">
+        <thead><tr><th scope="col"></th><th scope="col">People</th><th scope="col">LLM judge</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A → M</th><td>−1.86</td><td>−0.89</td></tr>
+          <tr><th scope="row">M → A</th><td>+1.27</td><td>+0.91</td></tr>
+          <tr><th scope="row">A → M → A, last vs. first</th><td>−22.57%</td><td>−1.25%</td></tr>
+          <tr><th scope="row">M → A → M, last vs. first</th><td>−26.20%</td><td>+2.10%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="outlook" class="wrap">
+  <h2><span>7</span>Limitations and next steps</h2>
+  <p>
+    The gym is a first dynamic testbed, with simplified resource constraints and user models. Its TA score
+    covers prioritizing and deferring; it does not yet test variable task durations, changing compute budgets
+    or preemption. Natural next steps:
+  </p>
+  <ul class="findings">
+    <li>Agents designed to optimize all three objectives together, and tests of whether that helps across users and tasks.</li>
+    <li>Richer user simulators whose preferences shift task by task, and environments with broader action spaces.</li>
+    <li>Evaluation in wall-clock time on longer, real workflows, to see how proactive actions change later work, behavior and trust.</li>
+  </ul>
+</section>
+
+<section id="citation" class="wrap">
+  <h2>Citation</h2>
+  <p class="cap">Code and Proactivity-Gym data will be released with the paper’s publication; links will appear at the top of this page.</p>
+  <div class="bib">
+    <pre id="bib">@misc{oh2026foundations,
+  title={Foundations of Proactive Agents: Principles, Technical Layers, and {Proactivity-Gym}},
+  author={Jio Oh and Seunghyun Do and Young-Jun Lee and Steven Euijong Whang and Dongyeop Kang},
+  year={2026},
+  eprint={2609.37267},
+  archivePrefix={arXiv},
+  url={https://arxiv.org/abs/2609.37267}
+}</pre>
+    <button type="button" id="copy">Copy</button>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <span>Foundations of Proactive Agents · KAIST and University of Minnesota</span>
+  <span>Contact: <a href="mailto:harryoh99@kaist.ac.kr">harryoh99@kaist.ac.kr</a></span>
+</footer>
+
+<script src="assets/results-data.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
