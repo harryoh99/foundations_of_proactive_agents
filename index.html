@@ -114,66 +114,88 @@
 
   <div class="card cmp" role="table" aria-label="Coverage of the three objectives in related work">
     <div class="cmp-row head" role="row">
-      <span role="columnheader">Work</span><span role="columnheader">What it covers</span>
-      <span role="columnheader">TC</span><span role="columnheader">TA</span><span role="columnheader">TR</span>
+      <span role="columnheader">Work</span><span role="columnheader">Type</span><span role="columnheader">What it covers</span>
+      <span role="columnheader">Proactivity</span><span role="columnheader">TC</span><span role="columnheader">TA</span><span role="columnheader">TR</span>
     </div>
     <div class="cmp-row" role="row">
       <span class="who" role="cell">ContextAgent <small>Yang et al., NeurIPS’25</small></span>
+      <span class="type" role="cell">LLM agent</span>
       <p role="cell">Anticipates needs from sensory context and picks tools; trust only as a persona threshold.</p>
+      <span role="cell" data-l="Proactive"><i class="ck yes" aria-label="yes"></i></span>
       <span role="cell" data-l="TC"><i class="ck yes" aria-label="yes"></i></span><span role="cell" data-l="TA"><i class="ck no" aria-label="no"></i></span><span role="cell" data-l="TR"><i class="ck part" aria-label="partial"></i></span>
     </div>
     <div class="cmp-row" role="row">
       <span class="who" role="cell">ProAct <small>Hu et al., 2026</small></span>
+      <span class="type" role="cell">LLM agent</span>
       <p role="cell">Prepares useful work in idle time within a budget, but does not split compute between idle and active time.</p>
+      <span role="cell" data-l="Proactive"><i class="ck yes" aria-label="yes"></i></span>
       <span role="cell" data-l="TC"><i class="ck yes" aria-label="yes"></i></span><span role="cell" data-l="TA"><i class="ck part" aria-label="partial"></i></span><span role="cell" data-l="TR"><i class="ck no" aria-label="no"></i></span>
     </div>
     <div class="cmp-row" role="row">
       <span class="who" role="cell">ProactiveBench <small>Lu et al., ICLR’25</small></span>
+      <span class="type" role="cell">Desktop assistant benchmark</span>
       <p role="cell">Scores the tasks and triggers an agent proposes, not the help it delivers.</p>
+      <span role="cell" data-l="Proactive"><i class="ck yes" aria-label="yes"></i></span>
       <span role="cell" data-l="TC"><i class="ck part" aria-label="partial"></i></span><span role="cell" data-l="TA"><i class="ck no" aria-label="no"></i></span><span role="cell" data-l="TR"><i class="ck no" aria-label="no"></i></span>
     </div>
     <div class="cmp-row" role="row">
       <span class="who" role="cell">ProAgentBench <small>Tang et al., 2026</small></span>
+      <span class="type" role="cell">LLM/VLM assistant benchmark</span>
       <p role="cell">Scores when to intervene and what the user will ask, not the quality of the result.</p>
+      <span role="cell" data-l="Proactive"><i class="ck yes" aria-label="yes"></i></span>
       <span role="cell" data-l="TC"><i class="ck part" aria-label="partial"></i></span><span role="cell" data-l="TA"><i class="ck no" aria-label="no"></i></span><span role="cell" data-l="TR"><i class="ck no" aria-label="no"></i></span>
     </div>
     <div class="cmp-row" role="row">
       <span class="who" role="cell">PROBE <small>Pasternak et al., 2025</small></span>
+      <span class="type" role="cell">LLM agent benchmark</span>
       <p role="cell">Finds latent problems in user records and picks a fix; persona context is static.</p>
+      <span role="cell" data-l="Proactive"><i class="ck yes" aria-label="yes"></i></span>
       <span role="cell" data-l="TC"><i class="ck yes" aria-label="yes"></i></span><span role="cell" data-l="TA"><i class="ck no" aria-label="no"></i></span><span role="cell" data-l="TR"><i class="ck part" aria-label="partial"></i></span>
     </div>
     <div class="cmp-row" role="row">
       <span class="who" role="cell">PARE-Bench <small>Nathani et al., 2026</small></span>
+      <span class="type" role="cell">LLM agent benchmark</span>
       <p role="cell">Goal inference, execution and consent with simulated users; individual trust is left out.</p>
+      <span role="cell" data-l="Proactive"><i class="ck yes" aria-label="yes"></i></span>
       <span role="cell" data-l="TC"><i class="ck yes" aria-label="yes"></i></span><span role="cell" data-l="TA"><i class="ck no" aria-label="no"></i></span><span role="cell" data-l="TR"><i class="ck no" aria-label="no"></i></span>
     </div>
     <div class="cmp-row" role="row">
       <span class="who" role="cell">ProPerSim <small>Kim et al., ICLR’26</small></span>
+      <span class="type" role="cell">LLM assistant benchmark</span>
       <p role="cell">Personalized recommendations and intervention preferences, without a separate trust measure.</p>
+      <span role="cell" data-l="Proactive"><i class="ck yes" aria-label="yes"></i></span>
       <span role="cell" data-l="TC"><i class="ck yes" aria-label="yes"></i></span><span role="cell" data-l="TA"><i class="ck no" aria-label="no"></i></span><span role="cell" data-l="TR"><i class="ck part" aria-label="partial"></i></span>
     </div>
     <div class="cmp-row" role="row">
       <span class="who" role="cell">Letta <small>Lin et al., 2025</small></span>
+      <span class="type" role="cell">LLM reasoning</span>
       <p role="cell">Sleep-time compute: precomputes for anticipated questions, but in fixed phases.</p>
+      <span role="cell" data-l="Proactive"><i class="ck no" aria-label="no"></i></span>
       <span role="cell" data-l="TC"><i class="ck yes" aria-label="yes"></i></span><span role="cell" data-l="TA"><i class="ck part" aria-label="partial"></i></span><span role="cell" data-l="TR"><i class="ck no" aria-label="no"></i></span>
     </div>
     <div class="cmp-row" role="row">
       <span class="who" role="cell">Agent.xpu <small>Wei et al., 2025</small></span>
+      <span class="type" role="cell">LLM inference scheduler</span>
       <p role="cell">Schedules given agent workloads by slack and preemption; does not anticipate needs.</p>
+      <span role="cell" data-l="Proactive"><i class="ck no" aria-label="no"></i></span>
       <span role="cell" data-l="TC"><i class="ck no" aria-label="no"></i></span><span role="cell" data-l="TA"><i class="ck yes" aria-label="yes"></i></span><span role="cell" data-l="TR"><i class="ck no" aria-label="no"></i></span>
     </div>
     <div class="cmp-row" role="row">
       <span class="who" role="cell">Socially-aware RL <small>Kraus et al., UMAP’23</small></span>
+      <span class="type" role="cell">Dialog policy (RL)</span>
       <p role="cell">Models user trust separately from task reward in a proactive dialog agent; no compute allocation.</p>
+      <span role="cell" data-l="Proactive"><i class="ck yes" aria-label="yes"></i></span>
       <span role="cell" data-l="TC"><i class="ck yes" aria-label="yes"></i></span><span role="cell" data-l="TA"><i class="ck no" aria-label="no"></i></span><span role="cell" data-l="TR"><i class="ck yes" aria-label="yes"></i></span>
     </div>
     <div class="cmp-row ours" role="row">
-      <span class="who" role="cell">This work <small>foundations + gym</small></span>
+      <span class="who" role="cell">This work <small>ours</small></span>
+      <span class="type" role="cell">LLM agent foundations + gym</span>
       <p role="cell">Design objectives, design choices and system requirements, plus a gym that scores all three.</p>
+      <span role="cell" data-l="Proactive"><i class="ck yes" aria-label="yes"></i></span>
       <span role="cell" data-l="TC"><i class="ck yes" aria-label="yes"></i></span><span role="cell" data-l="TA"><i class="ck yes" aria-label="yes"></i></span><span role="cell" data-l="TR"><i class="ck yes" aria-label="yes"></i></span>
     </div>
   </div>
-  <p class="cap">Filled: covered explicitly. Half: partly covered. Dash: not covered. Marks describe what each work measures or models, not how well it performs. Table 2 of the paper lists 16 works.</p>
+  <p class="cap">Type follows Table 2 of the paper, which lists 16 works. Proactivity: the work is framed as proactive assistance. TC, TA, TR: filled means covered explicitly, half partly, dash not at all. Marks describe what each work measures or models, not how well it performs.</p>
 </section>
 
 <section id="principles" class="wrap">
